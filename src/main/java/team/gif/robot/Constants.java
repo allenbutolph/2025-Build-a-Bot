@@ -13,6 +13,9 @@ package team.gif.robot;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
+    public static double TALON_SPEED_PERCENT = 0.2;
+    public static double SPARK_MAX_VOLTAGE = 2.5;
+
 
 
 }

@@ -9,8 +9,10 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import team.gif.lib.logging.EventFileLogger;
 import team.gif.lib.logging.TelemetryFileLogger;
+import team.gif.robot.subsystems.Spark;
 import team.gif.robot.subsystems.drivers.LimitSwitch;
 import team.gif.robot.subsystems.drivers.Pigeon;
+import team.gif.robot.subsystems.drivers.Talon;
 
 /**
  * The VM is configured to automatically run this class, and to call the functions corresponding to
@@ -25,7 +27,8 @@ public class Robot extends TimedRobot {
    public static LimitSwitch limitSwitch;
 
   public static Pigeon pigeon;
-
+  public static Talon talon;
+  public static Spark spark;
   public static UI ui;
 
   public static final boolean enableSwerveDebug = false;
@@ -45,6 +48,10 @@ public class Robot extends TimedRobot {
     ui = new UI();
     pigeon = new Pigeon(RobotMap.PIGEON_ID);
     pigeon.addToShuffleboard( "BAB" , "Heading");
+    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+    talon = new Talon();
+    limitSwitch = new LimitSwitch();
+    spark = new Spark();
 
   }
 
@@ -62,9 +69,11 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
+    System.out.println(limitSwitch.getlimitSwitchinput());
+    System.out.println(pigeon.getHeading());
 
     ui.update();
-    System.out.println(limitSwitch.getlimitSwitchinput());
+
 
   }
 

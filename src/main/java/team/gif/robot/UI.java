@@ -1,6 +1,14 @@
 package team.gif.robot;
 
+import edu.wpi.first.wpilibj.shuffleboard.BuiltInLayouts;
+import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
+import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardLayout;
+import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
+
+import java.util.Map;
+
 
 public class UI {
     /**
@@ -13,7 +21,10 @@ public class UI {
      *  and save file as "YYYY elastic-layout.json"
      */
     public UI() {
-        
+        ShuffleboardTab ShuffleboardTab = Shuffleboard.getTab("BAB");
+        ShuffleboardTab.addBoolean(":Limit Switch", Robot.limitSwitch::getlimitSwitchinput);
+
+        //ShuffleboardTab.addDouble("Pigeon"), Robot.pigeon::getHeading);
     }
 
     /**

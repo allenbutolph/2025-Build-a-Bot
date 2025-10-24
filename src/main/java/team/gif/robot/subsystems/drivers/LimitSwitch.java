@@ -6,13 +6,14 @@ package team.gif.robot.subsystems.drivers;
 
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.RobotMap;
 
 //import static team.gif.robot.Robot.limitSwitch;
 
 public class LimitSwitch extends SubsystemBase {
     private static DigitalInput limitSwitch;
     public LimitSwitch() {
-        limitSwitch = new DigitalInput( 9); }
+        limitSwitch = new DigitalInput(RobotMap.LIMIT_SWITCH_ID); }
 
     public boolean getlimitSwitchinput() {
         return limitSwitch.get();

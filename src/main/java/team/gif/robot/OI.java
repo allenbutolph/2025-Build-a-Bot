@@ -4,7 +4,10 @@ import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import team.gif.robot.commands.CIMBackward;
+import team.gif.robot.commands.CIMForward;
 import team.gif.robot.commands.GetFPGATimestamp;
+import team.gif.robot.commands.SparkForward;
 
 import javax.swing.*;
 
@@ -92,6 +95,9 @@ public class OI {
          *   aX.onTrue(new PrintCommand("aX"));
          */
         dA.onTrue(new GetFPGATimestamp());
+        dB.whileTrue(new CIMForward());
+        dX.whileTrue(new CIMBackward());
+        dY.whileTrue(new SparkForward());
 
 
 
